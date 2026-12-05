@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tiba Car Rentals | Drive Your Next Chapter</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --black: #54151f;
+      --charcoal: #701f2b;
+      --white: #faf8f5;
+      --ivory: #f2eee8;
+      --red: #c9232c;
+      --red-dark: #a91d25;
+      --gold: #c5a15b;
+      --muted: #77736e;
+      --line: #e7e2da;
+      --radius: 20px;
+      --shadow: 0 24px 70px rgba(84, 21, 31, .12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      background: var(--white);
+      color: var(--black);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.65;
+    }
+
+    body, button, a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: min(1180px, 90%);
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--red);
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 {
+      font-family: "Playfair Display", serif;
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -.025em;
+    }
+
+    .section-heading {
+      max-width: 660px;
+      margin-bottom: 42px;
+    }
+
+    .section-heading h2 {
+      margin: 15px 0;
+      font-size: clamp(2.2rem, 4.5vw, 3.7rem);
+    }
+
+    .section-heading p {
+      max-width: 570px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      min-height: 54px;
+      padding: 0 25px;
+      border: 1px solid transparent;
+      border-radius: 16px;
+      font-size: .9rem;
+      font-weight: 700;
+      transition: transform .25s ease, background .25s ease, color .25s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--red);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background: var(--red-dark);
+    }
+
+    .btn-outline {
+      border-color: rgba(255, 255, 255, .55);
+      color: var(--white);
+      background: rgba(255, 255, 255, .03);
+    }
+
+    .btn-outline:hover {
+      background: var(--white);
+      color: var(--black);
+    }
+
+    .icon {
+      width: 21px;
+      height: 21px;
+      flex: 0 0 auto;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .topbar {
+      background: var(--black);
+      color: #e8e5df;
+      font-size: .78rem;
+    }
+
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 10px 0;
+    }
+
+    .topbar strong {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .navbar {
+      position: relative;
+      z-index: 20;
+      background: var(--white);
+      border-bottom: 1px solid rgba(84, 21, 31, .08);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 84px;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      background: var(--red);
+      color: var(--white);
+      font-family: "Playfair Display", serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      border-radius: 16px;
+    }
+
+    .brand-copy {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-copy strong {
+      font-size: .98rem;
+      letter-spacing: .055em;
+    }
+
+    .brand-copy span {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: .65rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 29px;
+      font-size: .88rem;
+      font-weight: 600;
+    }
+
+    .nav-links > a:not(.btn) {
+      transition: color .2s ease;
+    }
+
+    .nav-links > a:not(.btn):hover {
+      color: var(--red);
+    }
+
+    .nav-cta {
+      min-height: 45px;
+      padding: 0 19px;
+    }
+
+    .login-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--black);
+      font-size: .88rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: color .2s ease, border-color .2s ease, background .2s ease;
+    }
+
+    .login-link:hover {
+      color: var(--red);
+      border-color: var(--gold);
+      background: rgba(201, 161, 89, .08);
+    }
+
+    .login-link .icon {
+      width: 19px;
+      height: 19px;
+    }
+
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      gap: 9px;
+      border: 0;
+      background: transparent;
+      color: var(--black);
+      font-size: .9rem;
+      font-weight: 700;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 690px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      isolation: isolate;
+      color: var(--white);
+      background: var(--black);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background:
+        url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2200&q=90")
+        center 58% / cover no-repeat;
+      transform: scale(1.02);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(90deg, rgba(54, 12, 20, .94) 0%, rgba(74, 17, 27, .78) 43%, rgba(74, 17, 27, .18) 100%),
+        linear-gradient(0deg, rgba(54, 12, 20, .35), transparent 45%);
+    }
+
+    .hero-content {
+      width: min(690px, 100%);
+      padding: 100px 0 125px;
+    }
+
+    .hero .eyebrow {
+      color: #e8c982;
+    }
+
+    .hero h1 {
+      margin: 24px 0;
+      font-size: clamp(3.5rem, 7.2vw, 6.5rem);
+      letter-spacing: -.045em;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+      font-style: italic;
+      font-weight: 500;
+    }
+
+    .hero p {
+      max-width: 520px;
+      color: #e4e1dc;
+      font-size: 1.08rem;
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .hero-note {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-top: 42px;
+      color: #d1ccc5;
+      font-size: .82rem;
+    }
+
+    .hero-note .icon {
+      color: var(--gold);
+    }
+
+    .hero-card {
+      position: absolute;
+      right: max(5%, calc((100% - 1180px) / 2));
+      bottom: 42px;
+      width: 245px;
+      padding: 22px;
+      background: rgba(15, 15, 15, .82);
+      border: 1px solid rgba(255, 255, 255, .18);
+      border-top: 2px solid var(--gold);
+      backdrop-filter: blur(12px);
+    }
+
+    .hero-card-label {
+      color: var(--gold);
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .hero-card strong {
+      display: block;
+      margin: 8px 0 4px;
+      font-family: "Playfair Display", serif;
+      font-size: 1.35rem;
+      line-height: 1.25;
+    }
+
+    .hero-card p {
+      color: #c9c5bf;
+      font-size: .78rem;
+      line-height: 1.6;
+    }
+
+    .trust-strip {
+      background: var(--ivory);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 25px 0;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 13px;
+      padding: 9px 16px;
+      border-right: 1px solid #ded8cf;
+    }
+
+    .trust-item:last-child {
+      border-right: 0;
+    }
+
+    .trust-icon {
+      display: grid;
+      place-items: center;
+      width: 43px;
+      height: 43px;
+      flex: 0 0 auto;
+      color: var(--red);
+      background: var(--white);
+      border: 1px solid #e9e2d8;
+      border-radius: 50%;
+    }
+
+    .trust-item strong {
+      display: block;
+      font-size: .88rem;
+    }
+
+    .trust-item small {
+      display: block;
+      color: var(--muted);
+      font-size: .75rem;
+    }
+
+    .collections {
+      padding: 110px 0;
+    }
+
+    .collections-top {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 45px;
+      color: var(--red);
+      font-size: .88rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .text-link:hover {
+      color: var(--red-dark);
+    }
+
+    .car-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .car-card {
+      overflow: hidden;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+    .car-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+    }
+
+    .car-image {
+      position: relative;
+      height: 235px;
+      overflow: hidden;
+      background: #eceae7;
+    }
+
+    .car-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .55s ease;
+    }
+
+    .car-card:hover .car-image img {
+      transform: scale(1.055);
+    }
+
+    .car-tag {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      padding: 8px 12px;
+      background: var(--gold);
+      color: #17130c;
+      border-radius: 16px;
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+
+    .car-details {
+      padding: 23px;
+    }
+
+    .car-type {
+      color: var(--red);
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .car-details h3 {
+      margin: 8px 0 17px;
+      font-size: 1.75rem;
+    }
+
+    .car-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-bottom: 19px;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .78rem;
+    }
+
+    .car-features span {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .car-features .icon {
+      width: 17px;
+      height: 17px;
+      color: var(--gold);
+    }
+
+    .car-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 19px;
+    }
+
+    .price strong {
+      font-size: 1rem;
+    }
+
+    .price small {
+      color: var(--muted);
+      font-size: .75rem;
+    }
+
+    .car-bottom .btn {
+      min-height: 43px;
+      padding: 0 17px;
+      font-size: .8rem;
+    }
+
+    .about {
+      padding: 100px 0;
+      background: var(--black);
+      color: var(--white);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 75px;
+    }
+
+    .about-image {
+      position: relative;
+      padding: 0 18px 18px 0;
+    }
+
+    .about-image img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 470px;
+      object-fit: cover;
+      border-radius: 16px;
+    }
+
+    .image-accent {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 43%;
+      height: 43%;
+      border: 2px solid var(--gold);
+    }
+
+    .about-copy .eyebrow {
+      color: var(--gold);
+    }
+
+    .about-copy h2 {
+      margin: 20px 0;
+      font-size: clamp(2.5rem, 4.4vw, 4rem);
+    }
+
+    .about-copy > p {
+      color: #c8c5c0;
+      font-size: 1rem;
+      line-height: 1.85;
+    }
+
+    .about-points {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      margin: 32px 0;
+    }
+
+    .about-point {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .about-point .icon {
+      color: var(--gold);
+      margin-top: 3px;
+    }
+
+    .about-point strong {
+      display: block;
+      font-size: .9rem;
+    }
+
+    .about-point small {
+      display: block;
+      margin-top: 3px;
+      color: #aaa6a0;
+      font-size: .78rem;
+    }
+
+    .process {
+      padding: 105px 0;
+      background: var(--ivory);
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .process-card {
+      padding: 32px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .process-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(84, 21, 31, .08);
+    }
+
+    .process-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .process-number {
+      color: var(--gold);
+      font-family: "Playfair Display", serif;
+      font-size: 2.6rem;
+      line-height: 1;
+    }
+
+    .process-icon {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      color: var(--red);
+      background: #fbf2f0;
+      border-radius: 50%;
+    }
+
+    .process-card h3 {
+      margin: 24px 0 10px;
+      font-size: 1.55rem;
+    }
+
+    .process-card p {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .cta {
+      position: relative;
+      overflow: hidden;
+      padding: 82px 0;
+      background: var(--red);
+      color: var(--white);
+    }
+
+    .cta-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .cta h2 {
+      margin: 13px 0;
+      font-size: clamp(2.3rem, 4.5vw, 3.8rem);
+    }
+
+    .cta p {
+      color: #ffe5e5;
+      font-size: 1rem;
+    }
+
+    .cta .eyebrow {
+      color: #f6dca6;
+    }
+
+    .cta .btn {
+      flex-shrink: 0;
+      background: var(--black);
+      color: var(--white);
+    }
+
+    .cta .btn:hover {
+      background: #701f2b;
+    }
+
+    footer {
+      padding: 58px 0 24px;
+      background: #54151f;
+      color: var(--white);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 45px;
+      padding-bottom: 42px;
+    }
+
+    .footer-brand p {
+      max-width: 350px;
+      margin-top: 19px;
+      color: #aaa6a0;
+      font-size: .88rem;
+    }
+
+    .footer-column h4 {
+      margin-bottom: 17px;
+      color: var(--gold);
+      font-size: .78rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .footer-column a,
+    .footer-column p {
+      display: block;
+      margin: 10px 0;
+      color: #c0bcb6;
+      font-size: .85rem;
+    }
+
+    .footer-column a:hover {
+      color: var(--white);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding-top: 22px;
+      border-top: 1px solid #843541;
+      color: #89857f;
+      font-size: .76rem;
+    }
+
+    .hero {
+      background-image: radial-gradient(circle at 78% 22%, rgba(197,161,91,.22), transparent 28%);
+    }
+
+    .hero::before {
+      transition: transform 1.2s ease;
+    }
+
+    .hero:hover::before {
+      transform: scale(1.055);
+    }
+
+    .hero h1 span {
+      text-shadow: 0 8px 34px rgba(197,161,91,.18);
+    }
+
+    .section-heading h2::after {
+      content: "";
+      display: block;
+      width: 64px;
+      height: 4px;
+      margin-top: 22px;
+      background: linear-gradient(90deg, var(--red), var(--gold));
+      border-radius: 16px;
+    }
+
+    .car-card {
+      border-top: 3px solid var(--gold);
+    }
+
+    .car-tag {
+      box-shadow: 0 5px 18px rgba(0,0,0,.16);
+    }
+
+    .trust-strip {
+      background: linear-gradient(110deg, #f7f5f1, #fff 55%, #f4eee3);
+    }
+
+    .trust-icon {
+      box-shadow: 0 7px 18px rgba(16,16,16,.06);
+    }
+
+    .process-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .process-card::after {
+      content: "";
+      position: absolute;
+      right: -32px;
+      bottom: -42px;
+      width: 115px;
+      height: 115px;
+      border: 1px solid rgba(197,161,91,.24);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .cta {
+      background: linear-gradient(115deg, #b91f28, #d52d36 58%, #a91d25);
+    }
+
+    .cta::after {
+      content: "";
+      position: absolute;
+      right: -110px;
+      top: -170px;
+      width: 430px;
+      height: 430px;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 50%;
+      box-shadow: 0 0 0 35px rgba(255,255,255,.035), 0 0 0 70px rgba(255,255,255,.025);
+    }
+
+    @media (max-width: 720px) {
+      .hero {
+        min-height: 610px;
+      }
+
+      .hero-content {
+        padding-bottom: 90px;
+      }
+    }
+
+    @media (max-width: 950px) {
+      .nav-links {
+        gap: 18px;
+      }
+
+      .car-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .about-grid {
+        gap: 42px;
+      }
+
+      .trust-item {
+        padding: 8px;
+      }
+
+      .trust-icon {
+        width: 38px;
+        height: 38px;
+      }
+
+      .hero-card {
+        right: 5%;
+        width: 220px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .topbar-inner {
+        justify-content: center;
+        text-align: center;
+      }
+
+      .topbar-inner span:last-child {
+        display: none;
+      }
+
+      .nav-inner {
+        min-height: 74px;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 12px 5% 22px;
+        background: var(--white);
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 15px 25px rgba(0, 0, 0, .08);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links > a:not(.btn) {
+        padding: 14px 0;
+        border-bottom: 1px solid #f0ece6;
+      }
+
+      .nav-cta {
+        margin-top: 14px;
+        text-align: center;
+      }
+
+      .hero {
+        min-height: 680px;
+      }
+
+      .hero::before {
+        background-position: 61% center;
+      }
+
+      .hero::after {
+        background:
+          linear-gradient(90deg, rgba(8, 8, 8, .91), rgba(8, 8, 8, .48)),
+          linear-gradient(0deg, rgba(8, 8, 8, .6), transparent 75%);
+      }
+
+      .hero-content {
+        padding: 82px 0 170px;
+      }
+
+      .hero h1 {
+        font-size: clamp(3.2rem, 13vw, 5rem);
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .hero-card {
+        right: 5%;
+        bottom: 24px;
+        width: min(280px, 78%);
+        padding: 17px 19px;
+      }
+
+      .trust-grid {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 15px 0;
+      }
+
+      .trust-item {
+        justify-content: flex-start;
+        padding: 14px 8px;
+        border-right: 0;
+      }
+
+      .trust-item:nth-child(odd) {
+        border-right: 1px solid #ded8cf;
+      }
+
+      .collections,
+      .process {
+        padding: 75px 0;
+      }
+
+      .collections-top {
+        display: block;
+      }
+
+      .collections-top .text-link {
+        margin: -20px 0 28px;
+      }
+
+      .car-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .car-image {
+        height: 250px;
+      }
+
+      .about {
+        padding: 75px 0;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 42px;
+      }
+
+      .about-image img {
+        height: 340px;
+      }
+
+      .about-points {
+        gap: 18px;
+      }
+
+      .process-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+
+      .process-card {
+        padding: 27px;
+      }
+
+      .cta {
+        padding: 65px 0;
+      }
+
+      .cta-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+      }
+
+      .footer-brand {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .brand-copy strong {
+        font-size: .85rem;
+      }
+
+      .brand-mark {
+        width: 39px;
+        height: 39px;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .car-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .car-bottom .btn {
+        width: 100%;
+      }
+
+      .about-points {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-brand {
+        grid-column: auto;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 8px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        transition-duration: .01ms !important;
+      }
+    }
+
+    .btn, input, select, textarea, .car-card, .process-card,
+    .car-tag, .about-image img, .trust-icon,
+    .hero-card, .hero-image, .nav-menu a, .social-link,
+    .contact-item, .faq-item, .testimonial-card {
+      border-radius: 16px;
+    }
+
+    .btn, input, select, textarea {
+      border-radius: 18px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span><strong>Reliable rides.</strong> Ready for your next move.</span>
+      <span>For students, young professionals and everyday explorers</span>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#home" aria-label="Tiba Car Rentals home">
+        <span class="brand-mark">T</span>
+        <span class="brand-copy">
+          <strong>TIBA CAR RENTALS</strong>
+          <span>Move with confidence</span>
+        </span>
+      </a>
+
+      <a class="login-link" href="login.html" aria-label="Log in">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 21a8 8 0 0 0-16 0M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z"></path>
+        </svg>
+        <span>Log in</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+        <span>Menu</span>
+      </button>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#cars">Our Cars</a>
+        <a href="#about">About Us</a>
+        <a href="#how-it-works">How It Works</a>
+        <a class="btn btn-primary nav-cta" href="#contact">Get in Touch</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+          <span class="eyebrow">Your journey, your way</span>
+          <h1>Drive your<br><span>next chapter.</span></h1>
+          <p>
+            From campus days to career moves and weekend escapes,
+            find a ride that fits your plans and your budget.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#cars" class="btn btn-primary">
+              Explore Our Cars
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6"></path>
+              </svg>
+            </a>
+            <a href="#about" class="btn btn-outline">Why Tiba?</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Tiba benefits">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <span class="trust-icon">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 17l1-5 2-5h8l2 5 1 5M4 17h16M7 17v2m10-2v2M7 12h10"></path>
+            </svg>
+          </span>
+          <div>
+            <strong>Quality Vehicles</strong>
+            <small>Comfortable and reliable</small>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <span class="trust-icon">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 7v5l3 2"></path>
+            </svg>
+          </span>
+          <div>
+            <strong>Flexible Options</strong>
+            <small>For plans big and small</small>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <span class="trust-icon">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12l4 4L19 6"></path>
+              <path d="M21 12a9 9 0 1 1-3-6.7"></path>
+            </svg>
+          </span>
+          <div>
+            <strong>Clear Process</strong>
+            <small>Simple, straightforward steps</small>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <span class="trust-icon">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 13a8 8 0 0 1 16 0v5a2 2 0 0 1-2 2h-2v-6h4M4 14h4v6H6a2 2 0 0 1-2-2z"></path>
+            </svg>
+          </span>
+          <div>
+            <strong>Personal Service</strong>
+            <small>Here when you need us</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="collections" id="cars">
+      <div class="container">
+        <div class="collections-top">
+          <div class="section-heading">
+            <span class="eyebrow">The Tiba collection</span>
+            <h2>Find the right ride<br>for your next move.</h2>
+            <p>
+              Whether you’re heading to class, commuting to work or planning
+              a getaway, there’s a vehicle for the journey.
+            </p>
+          </div>
+          <a href="#contact" class="text-link">
+            Ask about availability
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"></path>
+            </svg>
+          </a>
+        </div>
+
+        <div class="car-grid">
+          <article class="car-card">
+            <div class="car-image">
+              <img src="https://images.unsplash.com/photo-1493238792000-8113da705763?auto=format&fit=crop&w=1000&q=85" alt="Modern compact car" loading="lazy">
+              <span class="car-tag">Student Friendly</span>
+            </div>
+            <div class="car-details">
+              <span class="car-type">Compact</span>
+              <h3>City Essential</h3>
+              <div class="car-features">
+                <span>Automatic or Manual</span>
+                <span>Fuel efficient</span>
+              </div>
+              <div class="car-bottom">
+                <div class="price"><strong>Ask for rates</strong><br><small>Flexible rental options</small></div>
+                <a class="btn btn-primary" href="#contact">Enquire</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="car-card">
+            <div class="car-image">
+              <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1000&q=85" alt="Stylish sedan" loading="lazy">
+              <span class="car-tag">Professional Choice</span>
+            </div>
+            <div class="car-details">
+              <span class="car-type">Sedan</span>
+              <h3>Executive Drive</h3>
+              <div class="car-features">
+                <span>Comfort focused</span>
+                <span>Everyday travel</span>
+              </div>
+              <div class="car-bottom">
+                <div class="price"><strong>Ask for rates</strong><br><small>Flexible rental options</small></div>
+                <a class="btn btn-primary" href="#contact">Enquire</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="car-card">
+            <div class="car-image">
+              <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1000&q=85" alt="Premium SUV" loading="lazy">
+              <span class="car-tag">Weekend Escape</span>
+            </div>
+            <div class="car-details">
+              <span class="car-type">SUV</span>
+              <h3>Open Road</h3>
+              <div class="car-features">
+                <span>Extra space</span>
+                <span>Group adventures</span>
+              </div>
+              <div class="car-bottom">
+                <div class="price"><strong>Ask for rates</strong><br><small>Flexible rental options</small></div>
+                <a class="btn btn-primary" href="#contact">Enquire</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="car-card">
+            <div class="car-image">
+              <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=85" alt="Premium sports car" loading="lazy">
+              <span class="car-tag">Premium Experience</span>
+            </div>
+            <div class="car-details">
+              <span class="car-type">Premium</span>
+              <h3>Signature Drive</h3>
+              <div class="car-features">
+                <span>Elevated comfort</span>
+                <span>Special occasions</span>
+              </div>
+              <div class="car-bottom">
+                <div class="price"><strong>Ask for rates</strong><br><small>Flexible rental options</small></div>
+                <a class="btn btn-primary" href="#contact">Enquire</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="car-card">
+            <div class="car-image">
+              <img src="https://images.unsplash.com/photo-1493238792000-8113da705763?auto=format&fit=crop&w=1000&q=85" alt="Economical hatchback" loading="lazy">
+              <span class="car-tag">Budget Conscious</span>
+            </div>
+            <div class="car-details">
+              <span class="car-type">Hatchback</span>
+              <h3>Smart Move</h3>
+              <div class="car-features">
+                <span>Practical choice</span>
+                <span>City friendly</span>
+              </div>
+              <div class="car-bottom">
+                <div class="price"><strong>Ask for rates</strong><br><small>Flexible rental options</small></div>
+                <a class="btn btn-primary" href="#contact">Enquire</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="car-card">
+            <div class="car-image">
+              <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1000&q=85" alt="Spacious family vehicle" loading="lazy">
+              <span class="car-tag">Group Friendly</span>
+            </div>
+            <div class="car-details">
+              <span class="car-type">Spacious</span>
+              <h3>Room to Move</h3>
+              <div class="car-features">
+                <span>More room</span>
+                <span>Shared journeys</span>
+              </div>
+              <div class="car-bottom">
+                <div class="price"><strong>Ask for rates</strong><br><small>Flexible rental options</small></div>
+                <a class="btn btn-primary" href="#contact">Enquire</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="container about-grid">
+        <div class="about-image">
+          <img src="https://images.unsplash.com/photo-1489824904134-891ab64532f1?auto=format&fit=crop&w=1200&q=85" alt="Car on an open road" loading="lazy">
+          <span class="image-accent"></span>
+        </div>
+
+        <div class="about-copy">
+          <span class="eyebrow">More than a rental</span>
+          <h2>Made for the life<br>you’re moving toward.</h2>
+          <p>
+            Tiba Car Rentals is built around the way people move today.
+            We bring together practical choices, a premium experience and
+            service that makes getting on the road feel straightforward.
+          </p>
+
+          <div class="about-points">
+            <div class="about-point">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4L19 6"></path></svg>
+              <div><strong>For your everyday</strong><small>Campus, work and city life</small></div>
+            </div>
+            <div class="about-point">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4L19 6"></path></svg>
+              <div><strong>For your big moments</strong><small>Events, trips and milestones</small></div>
+            </div>
+            <div class="about-point">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4L19 6"></path></svg>
+              <div><strong>For your own plans</strong><small>Freedom to go your way</small></div>
+            </div>
+            <div class="about-point">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4L19 6"></path></svg>
+              <div><strong>For peace of mind</strong><small>Clear communication and support</small></div>
+            </div>
+          </div>
+
+          <a href="#contact" class="btn btn-primary">Let’s Get You Moving</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="process" id="how-it-works">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Simple by design</span>
+          <h2>Your next ride in<br>three easy steps.</h2>
+          <p>Tell us what you need and we’ll help you find an option that works.</p>
+        </div>
+
+        <div class="process-grid">
+          <article class="process-card">
+            <div class="process-top">
+              <span class="process-number">01</span>
+              <span class="process-icon">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17l1-5 2-5h8l2 5 1 5M4 17h16M7 17v2m10-2v2"></path></svg>
+              </span>
+            </div>
+            <h3>Choose your ride</h3>
+            <p>Explore the collection and decide which vehicle suits your plans.</p>
+          </article>
+
+          <article class="process-card">
+            <div class="process-top">
+              <span class="process-number">02</span>
+              <span class="process-icon">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.2 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.62 2.63a2 2 0 0 1-.45 2.11L8 9.73a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.85.29 1.73.5 2.63.62A2 2 0 0 1 22 16.92z"></path></svg>
+              </span>
+            </div>
+            <h3>Make an enquiry</h3>
+            <p>Contact us to discuss availability, rental details and requirements.</p>
+          </article>
+
+          <article class="process-card">
+            <div class="process-top">
+              <span class="process-number">03</span>
+              <span class="process-icon">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4L19 6"></path><circle cx="12" cy="12" r="9"></circle></svg>
+              </span>
+            </div>
+            <h3>Get moving</h3>
+            <p>Once everything is confirmed, you’re ready for the road ahead.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="contact">
+      <div class="container cta-inner">
+        <div>
+          <span class="eyebrow">Your next chapter starts here</span>
+          <h2>Where do you want to go?</h2>
+          <p>Reach out to Tiba Car Rentals and let’s find the right ride for you.</p>
+        </div>
+        <a class="btn" href="https://www.instagram.com/tibarsa_/" target="_blank" rel="noopener noreferrer">
+          Follow us on Instagram
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+            <circle cx="12" cy="12" r="4"></circle>
+            <circle cx="17.5" cy="6.5" r=".8"></circle>
+          </svg>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#home">
+            <span class="brand-mark">T</span>
+            <span class="brand-copy">
+              <strong>TIBA CAR RENTALS</strong>
+              <span>Move with confidence</span>
+            </span>
+          </a>
+          <p>
+            Premium feeling car rental for students, young professionals
+            and everyone ready for their next move.
+          </p>
+        </div>
+
+        <div class="footer-column">
+          <h4>Explore</h4>
+          <a href="#cars">Our Cars</a>
+          <a href="#about">About Tiba</a>
+          <a href="#how-it-works">How It Works</a>
+        </div>
+
+        <div class="footer-column">
+          <h4>Connect</h4>
+          <a href="https://www.instagram.com/tibarsa_/" target="_blank" rel="noopener noreferrer">Instagram: @tibarsa_</a>
+          <p>Email: <a href="mailto:madunatiba@gmail.com">madunatiba@gmail.com</a></p>
+          <p>Location: Pretoria</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> Tiba Car Rentals. All rights reserved.</span>
+        <span>Designed for the road ahead.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.innerHTML = isOpen
+        ? '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg><span>Close</span>'
+        : '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><span>Menu</span>';
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.innerHTML =
+          '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><span>Menu</span>';
+      });
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
