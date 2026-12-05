@@ -17,14 +17,15 @@
       --brown2: #33291e;
       --brown-card: #40342a;
       --cream: #f2ead0;
-      --khaki: #ede3c8;
-      --khaki-dark: #d9c9a3;
-      --khaki-deep: #cbb98e;
+      --khaki: #db9c60;
+      --khaki-light: #f5e6c8;
+      --khaki-dark: #c08a4a;
+      --khaki-deep: #a9763a;
       --red: #c9232c;
       --red-dark: #a91d25;
-      --gold: #c5a15b;
+      --gold: #db9c60;
       --muted: #c9bdaa;
-      --muted-khaki: #6b5a3e;
+      --muted-khaki: #6b4a22;
       --line: rgba(242, 234, 208, .14);
     }
 
@@ -113,7 +114,7 @@
       width: 64px;
       height: 4px;
       margin-top: 22px;
-      background: linear-gradient(90deg, var(--red), var(--gold));
+      background: linear-gradient(90deg, var(--gold), #f5e6c8);
       border-radius: 16px;
     }
 
@@ -187,13 +188,13 @@
       color: var(--gold);
     }
 
-    /* ---------- NAVBAR - DARK KHAKI / BROWN, NO WHITE ---------- */
+    /* ---------- NAVBAR - DARK KHAKI / BROWN ---------- */
     .navbar {
       position: sticky;
       top: 0;
       z-index: 100;
       background: var(--brown);
-      border-bottom: 1px solid rgba(242, 234, 208, .12);
+      border-bottom: 1px solid rgba(219, 156, 96, .20);
       padding-left: env(safe-area-inset-left);
       padding-right: env(safe-area-inset-right);
     }
@@ -218,8 +219,8 @@
       place-items: center;
       width: 44px;
       height: 44px;
-      background: var(--red);
-      color: #fff;
+      background: var(--gold);
+      color: #2a2118;
       font-family: "Playfair Display", serif;
       font-size: 1.55rem;
       font-weight: 700;
@@ -272,7 +273,7 @@
       gap: 8px;
       min-height: 44px;
       padding: 0 14px;
-      border: 1px solid rgba(242, 234, 208, .25);
+      border: 1px solid rgba(219, 156, 96, .35);
       border-radius: 999px;
       color: var(--cream);
       font-size: .88rem;
@@ -284,7 +285,7 @@
     .login-link:hover {
       color: var(--gold);
       border-color: var(--gold);
-      background: rgba(197, 161, 91, .12);
+      background: rgba(219, 156, 96, .12);
     }
 
     .login-link .icon {
@@ -354,7 +355,7 @@
     }
 
     .hero .eyebrow {
-      color: #e8c982;
+      color: var(--gold);
     }
 
     .hero h1 {
@@ -444,7 +445,7 @@
     }
 
     .text-link:hover {
-      color: #e8c982;
+      color: #f5e6c8;
     }
 
     .car-grid {
@@ -453,24 +454,24 @@
       gap: 24px;
     }
 
-    /* ---------- CAR CARD - PREMIUM KHAKI / BEIGE + CRESCENT ---------- */
+    /* ---------- CAR CARD - #DB9C60 PREMIUM KHAKI + CRESCENT ---------- */
     .car-card {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(135deg, #f2ead0 0%, #ede3c8 35%, #d9c9a3 70%, #cbb98e 100%);
-      border: 1px solid rgba(197, 161, 91, .45);
+      background: linear-gradient(135deg, #f5e6c8 0%, #eacb9e 30%, #db9c60 65%, #c08a4a 100%);
+      border: 1px solid rgba(219, 156, 96, .55);
       border-radius: 16px;
-      border-top: 3px solid var(--gold);
+      border-top: 3px solid #db9c60;
       transition: transform .3s ease, box-shadow .3s ease;
       isolation: isolate;
     }
 
     .car-card:hover {
       transform: translateY(-6px);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, .45);
+      box-shadow: 0 24px 60px rgba(219, 156, 96, .35);
     }
 
-    /* Crescent / circle pattern */
+    /* Crescent / circle pattern in DB9C60 tones */
     .car-card::before {
       content: "";
       position: absolute;
@@ -478,12 +479,12 @@
       right: -110px;
       width: 420px;
       height: 420px;
-      border: 1px solid rgba(84, 21, 31, .16);
+      border: 1px solid rgba(42, 33, 24, .18);
       border-radius: 50%;
       box-shadow:
-        0 0 0 38px rgba(197, 161, 91, .14),
-        0 0 0 76px rgba(197, 161, 91, .10),
-        0 0 0 115px rgba(84, 21, 31, .06);
+        0 0 0 38px rgba(255, 255, 255, .14),
+        0 0 0 76px rgba(219, 156, 96, .18),
+        0 0 0 115px rgba(42, 33, 24, .07);
       z-index: 0;
       pointer-events: none;
     }
@@ -495,9 +496,9 @@
       left: -90px;
       width: 320px;
       height: 320px;
-      border: 1px solid rgba(197, 161, 91, .35);
+      border: 1px solid rgba(255, 255, 255, .35);
       border-radius: 50%;
-      box-shadow: 0 0 0 28px rgba(255, 255, 255, .18);
+      box-shadow: 0 0 0 28px rgba(255, 255, 255, .12);
       z-index: 0;
       pointer-events: none;
     }
@@ -526,8 +527,8 @@
       top: 16px;
       left: 16px;
       padding: 8px 12px;
-      background: var(--black);
-      color: #f2ead0;
+      background: var(--brown);
+      color: #db9c60;
       border-radius: 16px;
       font-size: .68rem;
       font-weight: 700;
@@ -543,7 +544,7 @@
     }
 
     .car-type {
-      color: #8a6d2b;
+      color: #6b4a22;
       font-size: .7rem;
       font-weight: 700;
       letter-spacing: .13em;
@@ -553,7 +554,7 @@
     .car-details h3 {
       margin: 8px 0 17px;
       font-size: 1.75rem;
-      color: var(--black);
+      color: #2a2118;
     }
 
     .car-features {
@@ -561,8 +562,8 @@
       flex-wrap: wrap;
       gap: 14px;
       padding-bottom: 19px;
-      border-bottom: 1px solid rgba(84, 21, 31, .15);
-      color: var(--muted-khaki);
+      border-bottom: 1px solid rgba(42, 33, 24, .18);
+      color: #6b4a22;
       font-size: .78rem;
     }
 
@@ -575,7 +576,7 @@
     .car-features .icon {
       width: 17px;
       height: 17px;
-      color: #8a6d2b;
+      color: #6b4a22;
     }
 
     .car-bottom {
@@ -588,11 +589,11 @@
 
     .price strong {
       font-size: 1rem;
-      color: var(--black);
+      color: #2a2118;
     }
 
     .price small {
-      color: var(--muted-khaki);
+      color: #6b4a22;
       font-size: .75rem;
     }
 
@@ -600,15 +601,15 @@
       min-height: 43px;
       padding: 0 17px;
       font-size: .8rem;
-      background: var(--black);
+      background: #2a2118;
       color: #fff;
     }
 
     .car-bottom .btn:hover {
-      background: #701f2b;
+      background: #1e1710;
     }
 
-    /* ---------- ABOUT - DARK KHAKI / BURGUNDY MIX ---------- */
+    /* ---------- ABOUT ---------- */
     .about {
       padding: 100px 0;
       background: var(--brown2);
@@ -707,7 +708,7 @@
     .process-card {
       padding: 32px;
       background: var(--brown-card);
-      border: 1px solid rgba(242, 234, 208, .14);
+      border: 1px solid rgba(219, 156, 96, .20);
       border-radius: 16px;
       position: relative;
       overflow: hidden;
@@ -738,7 +739,7 @@
       width: 48px;
       height: 48px;
       color: var(--gold);
-      background: rgba(197, 161, 91, .12);
+      background: rgba(219, 156, 96, .14);
       border-radius: 50%;
     }
 
@@ -760,7 +761,7 @@
       bottom: -42px;
       width: 115px;
       height: 115px;
-      border: 1px solid rgba(197, 161, 91, .24);
+      border: 1px solid rgba(219, 156, 96, .28);
       border-radius: 50%;
       pointer-events: none;
     }
@@ -1207,8 +1208,6 @@
         </div>
       </div>
     </section>
-
-    <!-- TRUST STRIP REMOVED - DELETED AS REQUESTED -->
 
     <section class="collections" id="cars">
       <div class="container">
