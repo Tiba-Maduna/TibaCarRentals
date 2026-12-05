@@ -40,7 +40,6 @@
       color: var(--black);
       font-family: "DM Sans", sans-serif;
       line-height: 1.65;
-      /* iPhone notch safe area */
       padding-top: env(safe-area-inset-top);
       padding-bottom: env(safe-area-inset-bottom);
     }
@@ -279,9 +278,13 @@
       height: 19px;
     }
 
-    /* Hidden on desktop, shown only in mobile menu */
     .nav-login-mobile {
       display: none;
+    }
+
+    .nav-login-mobile .icon {
+      width: 19px;
+      height: 19px;
     }
 
     .menu-toggle {
@@ -932,7 +935,6 @@
       }
     }
 
-    /* ===== iPHONE 12 / MOBILE FIX ===== */
     @media (max-width: 720px) {
       .topbar-inner {
         justify-content: center;
@@ -943,7 +945,6 @@
         display: none;
       }
 
-      /* FIX: This is what was cutting the menu off */
       .nav-inner {
         min-height: 68px;
         gap: 10px;
@@ -967,7 +968,6 @@
         border-radius: 12px;
       }
 
-      /* Hide top Log in pill - it goes INSIDE menu now */
       .login-link {
         display: none;
       }
@@ -1137,7 +1137,6 @@
       }
     }
 
-    /* iPhone 12 exact width: 390px */
     @media (max-width: 430px) {
       .container {
         width: min(1180px, 92%);
@@ -1243,7 +1242,12 @@
       </button>
 
       <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-        <a class="nav-login-mobile" href="login.html">Log in</a>
+        <a class="nav-login-mobile" href="login.html">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 21a8 8 0 0 0-16 0M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z"></path>
+          </svg>
+          <span>Log in</span>
+        </a>
         <a href="#home">Home</a>
         <a href="#cars">Our Cars</a>
         <a href="#about">About Us</a>
