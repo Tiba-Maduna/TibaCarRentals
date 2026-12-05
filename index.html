@@ -13,9 +13,9 @@
     :root {
       --black: #54151f;
       --charcoal: #701f2b;
-      --brown: #502d0a;
-      --brown2: #5c3410;
-      --brown-card: #42260a;
+      --brown: #75502c;
+      --brown2: #7e5a30;
+      --brown-card: #644322;
       --cream: #f2ead0;
       --khaki: #ede3c8;
       --khaki-dark: #d9c9a3;
@@ -23,9 +23,9 @@
       --red: #c9232c;
       --red-dark: #a91d25;
       --gold: #c5a15b;
-      --muted: #d9c9a3;
+      --muted: #e8dcc0;
       --muted-khaki: #6b5a3e;
-      --line: rgba(242, 234, 208, .18);
+      --line: rgba(242, 234, 208, .20);
     }
 
     * {
@@ -169,7 +169,7 @@
 
     /* ---------- TOPBAR ---------- */
     .topbar {
-      background: #3a2006;
+      background: #5a3f22;
       color: #e8e5df;
       font-size: .78rem;
       padding-left: env(safe-area-inset-left);
@@ -187,13 +187,13 @@
       color: var(--gold);
     }
 
-    /* ---------- NAVBAR - CHOCOLATE BROWN #502D0A ---------- */
+    /* ---------- NAVBAR - GOLDEN BROWN #75502C ---------- */
     .navbar {
       position: sticky;
       top: 0;
       z-index: 100;
       background: var(--brown);
-      border-bottom: 1px solid rgba(242, 234, 208, .15);
+      border-bottom: 1px solid rgba(242, 234, 208, .18);
       padding-left: env(safe-area-inset-left);
       padding-right: env(safe-area-inset-right);
     }
@@ -344,8 +344,8 @@
       inset: 0;
       z-index: -1;
       background:
-        linear-gradient(90deg, rgba(80, 45, 10, .97) 0%, rgba(92, 52, 16, .82) 43%, rgba(92, 52, 16, .20) 100%),
-        linear-gradient(0deg, rgba(80, 45, 10, .35), transparent 45%);
+        linear-gradient(90deg, rgba(117, 80, 44, .97) 0%, rgba(126, 90, 48, .82) 43%, rgba(126, 90, 48, .20) 100%),
+        linear-gradient(0deg, rgba(117, 80, 44, .35), transparent 45%);
     }
 
     .hero-content {
@@ -390,7 +390,7 @@
       bottom: 42px;
       width: 245px;
       padding: 22px;
-      background: rgba(30, 18, 5, .85);
+      background: rgba(45, 30, 12, .85);
       border: 1px solid rgba(255, 255, 255, .18);
       border-top: 2px solid var(--gold);
       backdrop-filter: blur(12px);
@@ -419,7 +419,7 @@
       line-height: 1.6;
     }
 
-    /* ---------- COLLECTIONS - CHOCOLATE BROWN ---------- */
+    /* ---------- COLLECTIONS - GOLDEN BROWN ---------- */
     .collections {
       padding: 110px 0;
       background: var(--brown);
@@ -692,7 +692,7 @@
       font-size: .78rem;
     }
 
-    /* ---------- PROCESS - CHOCOLATE BROWN ---------- */
+    /* ---------- PROCESS - GOLDEN BROWN ---------- */
     .process {
       padding: 105px 0;
       background: var(--brown);
@@ -707,7 +707,7 @@
     .process-card {
       padding: 32px;
       background: var(--brown-card);
-      border: 1px solid rgba(242, 234, 208, .16);
+      border: 1px solid rgba(242, 234, 208, .18);
       border-radius: 16px;
       position: relative;
       overflow: hidden;
@@ -805,7 +805,7 @@
     }
 
     .cta .btn:hover {
-      background: #3a2006;
+      background: #5a3f22;
     }
 
     .cta::after {
@@ -823,7 +823,7 @@
     /* ---------- FOOTER ---------- */
     footer {
       padding: 58px 0 24px;
-      background: #3a2006;
+      background: #5a3f22;
       color: #fff;
       padding-bottom: calc(24px + env(safe-area-inset-bottom));
     }
@@ -867,7 +867,7 @@
       justify-content: space-between;
       gap: 20px;
       padding-top: 22px;
-      border-top: 1px solid rgba(242, 234, 208, .16);
+      border-top: 1px solid rgba(242, 234, 208, .18);
       color: var(--muted);
       font-size: .76rem;
     }
@@ -1511,8 +1511,7 @@
       });
     });
 
-    document.getElementById
-    ("year").textContent = new Date().getFullYear();
+    document.getElementById("year").textContent = new Date().getFullYear();
   </script>
 </body>
 </html>
