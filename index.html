@@ -13,9 +13,9 @@
     :root {
       --black: #54151f;
       --charcoal: #701f2b;
-      --brown: #2a2118;
-      --brown2: #33291e;
-      --brown-card: #40342a;
+      --brown: #502d0a;
+      --brown2: #5c3410;
+      --brown-card: #42260a;
       --cream: #f2ead0;
       --khaki: #ede3c8;
       --khaki-dark: #d9c9a3;
@@ -23,9 +23,9 @@
       --red: #c9232c;
       --red-dark: #a91d25;
       --gold: #c5a15b;
-      --muted: #c9bdaa;
+      --muted: #d9c9a3;
       --muted-khaki: #6b5a3e;
-      --line: rgba(242, 234, 208, .14);
+      --line: rgba(242, 234, 208, .18);
     }
 
     * {
@@ -169,7 +169,7 @@
 
     /* ---------- TOPBAR ---------- */
     .topbar {
-      background: #1e1710;
+      background: #3a2006;
       color: #e8e5df;
       font-size: .78rem;
       padding-left: env(safe-area-inset-left);
@@ -187,13 +187,13 @@
       color: var(--gold);
     }
 
-    /* ---------- NAVBAR - DARK KHAKI / BROWN, NO WHITE ---------- */
+    /* ---------- NAVBAR - CHOCOLATE BROWN #502D0A ---------- */
     .navbar {
       position: sticky;
       top: 0;
       z-index: 100;
       background: var(--brown);
-      border-bottom: 1px solid rgba(242, 234, 208, .12);
+      border-bottom: 1px solid rgba(242, 234, 208, .15);
       padding-left: env(safe-area-inset-left);
       padding-right: env(safe-area-inset-right);
     }
@@ -344,8 +344,8 @@
       inset: 0;
       z-index: -1;
       background:
-        linear-gradient(90deg, rgba(42, 33, 24, .96) 0%, rgba(51, 41, 30, .82) 43%, rgba(51, 41, 30, .20) 100%),
-        linear-gradient(0deg, rgba(42, 33, 24, .35), transparent 45%);
+        linear-gradient(90deg, rgba(80, 45, 10, .97) 0%, rgba(92, 52, 16, .82) 43%, rgba(92, 52, 16, .20) 100%),
+        linear-gradient(0deg, rgba(80, 45, 10, .35), transparent 45%);
     }
 
     .hero-content {
@@ -390,7 +390,7 @@
       bottom: 42px;
       width: 245px;
       padding: 22px;
-      background: rgba(15, 15, 15, .82);
+      background: rgba(30, 18, 5, .85);
       border: 1px solid rgba(255, 255, 255, .18);
       border-top: 2px solid var(--gold);
       backdrop-filter: blur(12px);
@@ -419,7 +419,7 @@
       line-height: 1.6;
     }
 
-    /* ---------- COLLECTIONS - DARK KHAKI / BROWN ---------- */
+    /* ---------- COLLECTIONS - CHOCOLATE BROWN ---------- */
     .collections {
       padding: 110px 0;
       background: var(--brown);
@@ -608,7 +608,7 @@
       background: #701f2b;
     }
 
-    /* ---------- ABOUT - DARK KHAKI / BURGUNDY MIX ---------- */
+    /* ---------- ABOUT ---------- */
     .about {
       padding: 100px 0;
       background: var(--brown2);
@@ -692,7 +692,7 @@
       font-size: .78rem;
     }
 
-    /* ---------- PROCESS - DARK KHAKI ---------- */
+    /* ---------- PROCESS - CHOCOLATE BROWN ---------- */
     .process {
       padding: 105px 0;
       background: var(--brown);
@@ -707,7 +707,7 @@
     .process-card {
       padding: 32px;
       background: var(--brown-card);
-      border: 1px solid rgba(242, 234, 208, .14);
+      border: 1px solid rgba(242, 234, 208, .16);
       border-radius: 16px;
       position: relative;
       overflow: hidden;
@@ -805,7 +805,7 @@
     }
 
     .cta .btn:hover {
-      background: #1e1710;
+      background: #3a2006;
     }
 
     .cta::after {
@@ -823,7 +823,7 @@
     /* ---------- FOOTER ---------- */
     footer {
       padding: 58px 0 24px;
-      background: #1e1710;
+      background: #3a2006;
       color: #fff;
       padding-bottom: calc(24px + env(safe-area-inset-bottom));
     }
@@ -867,7 +867,7 @@
       justify-content: space-between;
       gap: 20px;
       padding-top: 22px;
-      border-top: 1px solid rgba(242, 234, 208, .14);
+      border-top: 1px solid rgba(242, 234, 208, .16);
       color: var(--muted);
       font-size: .76rem;
     }
