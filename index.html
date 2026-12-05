@@ -16,11 +16,13 @@
       --white: #faf8f5;
       --ivory: #f2eee8;
       --red: #c9232c;
-      --red-bright: #d52d36;
       --red-dark: #a91d25;
       --gold: #c5a15b;
+      --khaki: #ede3c8;
+      --khaki-dark: #d9c9a3;
+      --khaki-deep: #cbb98e;
       --muted: #77736e;
-      --muted-light: #ffe5e5;
+      --muted-khaki: #6b5a3e;
       --line: #e7e2da;
     }
 
@@ -183,7 +185,7 @@
       color: var(--gold);
     }
 
-    /* ---------- NAVBAR - WHITE AGAIN, NOT BURGUNDY ---------- */
+    /* ---------- NAVBAR ---------- */
     .navbar {
       position: sticky;
       top: 0;
@@ -464,7 +466,7 @@
       font-size: .75rem;
     }
 
-    /* ---------- COLLECTIONS - LIGHT BACKGROUND, NOT BURGUNDY ---------- */
+    /* ---------- COLLECTIONS ---------- */
     .collections {
       padding: 110px 0;
       background: var(--white);
@@ -498,12 +500,12 @@
       gap: 24px;
     }
 
-    /* ---------- CAR CARD - RED WITH CRESCENT PATTERN ---------- */
+    /* ---------- CAR CARD - PREMIUM KHAKI / BEIGE + CRESCENT ---------- */
     .car-card {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(115deg, #b91f28, #d52d36 58%, #e03840);
-      border: 1px solid rgba(255, 255, 255, .15);
+      background: linear-gradient(135deg, #f2ead0 0%, #ede3c8 35%, #d9c9a3 70%, #cbb98e 100%);
+      border: 1px solid rgba(197, 161, 91, .45);
       border-radius: 16px;
       border-top: 3px solid var(--gold);
       transition: transform .3s ease, box-shadow .3s ease;
@@ -512,10 +514,10 @@
 
     .car-card:hover {
       transform: translateY(-6px);
-      box-shadow: 0 24px 70px rgba(185, 31, 40, .35);
+      box-shadow: 0 24px 60px rgba(180, 155, 90, .30);
     }
 
-    /* Crescent / circle lines - like in your CTA screenshot */
+    /* Crescent / circle pattern - same idea as CTA, but in gold/burgundy on khaki */
     .car-card::before {
       content: "";
       position: absolute;
@@ -523,12 +525,12 @@
       right: -110px;
       width: 420px;
       height: 420px;
-      border: 1px solid rgba(255, 255, 255, .28);
+      border: 1px solid rgba(84, 21, 31, .16);
       border-radius: 50%;
       box-shadow:
-        0 0 0 38px rgba(255, 255, 255, .06),
-        0 0 0 76px rgba(255, 255, 255, .05),
-        0 0 0 115px rgba(255, 255, 255, .04);
+        0 0 0 38px rgba(197, 161, 91, .14),
+        0 0 0 76px rgba(197, 161, 91, .10),
+        0 0 0 115px rgba(84, 21, 31, .06);
       z-index: 0;
       pointer-events: none;
     }
@@ -540,9 +542,9 @@
       left: -90px;
       width: 320px;
       height: 320px;
-      border: 1px solid rgba(255, 255, 255, .18);
+      border: 1px solid rgba(197, 161, 91, .35);
       border-radius: 50%;
-      box-shadow: 0 0 0 28px rgba(255, 255, 255, .05);
+      box-shadow: 0 0 0 28px rgba(255, 255, 255, .18);
       z-index: 0;
       pointer-events: none;
     }
@@ -571,8 +573,8 @@
       top: 16px;
       left: 16px;
       padding: 8px 12px;
-      background: var(--gold);
-      color: #17130c;
+      background: var(--black);
+      color: #f2ead0;
       border-radius: 16px;
       font-size: .68rem;
       font-weight: 700;
@@ -588,7 +590,7 @@
     }
 
     .car-type {
-      color: #ffe9a8;
+      color: #8a6d2b;
       font-size: .7rem;
       font-weight: 700;
       letter-spacing: .13em;
@@ -598,7 +600,7 @@
     .car-details h3 {
       margin: 8px 0 17px;
       font-size: 1.75rem;
-      color: #fff;
+      color: var(--black);
     }
 
     .car-features {
@@ -606,8 +608,8 @@
       flex-wrap: wrap;
       gap: 14px;
       padding-bottom: 19px;
-      border-bottom: 1px solid rgba(255, 255, 255, .25);
-      color: #ffe5e5;
+      border-bottom: 1px solid rgba(84, 21, 31, .15);
+      color: var(--muted-khaki);
       font-size: .78rem;
     }
 
@@ -620,7 +622,7 @@
     .car-features .icon {
       width: 17px;
       height: 17px;
-      color: #ffe9a8;
+      color: #8a6d2b;
     }
 
     .car-bottom {
@@ -633,11 +635,11 @@
 
     .price strong {
       font-size: 1rem;
-      color: #fff;
+      color: var(--black);
     }
 
     .price small {
-      color: #ffe5e5;
+      color: var(--muted-khaki);
       font-size: .75rem;
     }
 
@@ -653,7 +655,7 @@
       background: #701f2b;
     }
 
-    /* ---------- ABOUT - KEEP BURGUNDY HERE ONLY FOR CONTRAST ---------- */
+    /* ---------- ABOUT ---------- */
     .about {
       padding: 100px 0;
       background: var(--black);
@@ -737,7 +739,7 @@
       font-size: .78rem;
     }
 
-    /* ---------- PROCESS - LIGHT AGAIN ---------- */
+    /* ---------- PROCESS ---------- */
     .process {
       padding: 105px 0;
       background: var(--ivory);
@@ -810,7 +812,7 @@
       pointer-events: none;
     }
 
-    /* ---------- CTA - SAME RED + CRESCENT ---------- */
+    /* ---------- CTA ---------- */
     .cta {
       position: relative;
       overflow: hidden;
